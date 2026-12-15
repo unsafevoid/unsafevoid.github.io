@@ -3,8 +3,10 @@
     <linearGradient id="fade-{{ .id }}" x1="0" y1="0" x2="0" y2="1"><stop offset=".12" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
     <mask id="mask-{{ .id }}" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="260"><rect width="1280" height="260" fill="url(#fade-{{ .id }})"/></mask>
   </defs>
+  {{ if eq .id "bottom" }}<g transform="matrix(1 0 0 -1 0 260)">{{ end }}
   <g mask="url(#mask-{{ .id }})">
     <path data-grid-path fill="none" stroke="var(--mut)" stroke-opacity=".5" stroke-width="1" vector-effect="non-scaling-stroke"/>
   </g>
   <circle data-grid-marker r="7" fill="var(--fg)" opacity="0"/>
+  {{ if eq .id "bottom" }}</g>{{ end }}
 </svg>
