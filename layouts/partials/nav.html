@@ -1,0 +1,8 @@
+<nav class="site-nav" aria-label="Main navigation">
+  <a class="wordmark" href="{{ site.Home.RelPermalink }}">unsafevoid</a>
+  <div class="nav-links">
+    <a href="{{ site.Home.RelPermalink }}#latest">Writing</a>
+    <a href="{{ "about/" | relURL }}">About</a>
+    <a href="{{ with site.Home.OutputFormats.Get "RSS" }}{{ .RelPermalink }}{{ else }}{{ "index.xml" | relURL }}{{ end }}">RSS</a>
+  </div>
+</nav>

@@ -1,0 +1,27 @@
+{{ define "main" }}
+  <article class="article">
+    {{ if .IsSection }}
+      <p class="empty-state">No posts here yet.</p>
+    {{ else }}
+      <div class="article-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        {{ with .ReadingTime }}<span>{{ . }} min read</span>{{ end }}
+      </div>
+      {{ with .Params.concepts }}
+        <ul class="tag-list" aria-label="Concepts">
+          {{ range . }}<li><a href="{{ printf "/concepts/%s/" (. | urlize) | relURL }}">{{ . }}</a></li>{{ end }}
+        </ul>
+      {{ end }}
+      <div class="prose">{{ .Content }}</div>
+      {{ with .Params.tags }}
+        <div class="article-tags"><span>Filed under</span>
+          {{ range . }}<a href="{{ printf "/tags/%s/" (. | urlize) | relURL }}">{{ . }}</a>{{ end }}
+        </div>
+      {{ end }}
+      <nav class="article-nav" aria-label="More posts">
+        {{ with .PrevInSection }}<a href="{{ .RelPermalink }}"><span>Newer</span>{{ .LinkTitle }}</a>{{ end }}
+        {{ with .NextInSection }}<a href="{{ .RelPermalink }}"><span>Older</span>{{ .LinkTitle }}</a>{{ end }}
+      </nav>
+    {{ end }}
+  </article>
+{{ end }}

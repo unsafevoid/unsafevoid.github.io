@@ -1,0 +1,18 @@
+baseURL = "https://unsafevoid.github.io/"
+languageCode = "en-us"
+title = "unsafevoid"
+enableRobotsTXT = true
+
+[params]
+  description = "An opinionated, tool-agnostic journal about the concepts underneath technology."
+  author = "unsafevoid"
+
+[taxonomies]
+  tag = "tags"
+  concept = "concepts"
+
+[outputs]
+  home = ["HTML", "RSS"]
+
+[markup.goldmark.renderer]
+  unsafe = false

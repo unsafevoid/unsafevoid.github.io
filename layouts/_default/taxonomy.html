@@ -1,0 +1,7 @@
+{{ define "main" }}
+  <ul class="term-list">
+    {{ range .Pages }}
+      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a><span>{{ len .Pages }} {{ if eq (len .Pages) 1 }}essay{{ else }}essays{{ end }}</span></li>
+    {{ end }}
+  </ul>
+{{ end }}

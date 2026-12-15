@@ -1,0 +1,14 @@
+{{ define "main" }}
+  <ol class="post-list">
+    {{ range sort .Pages "Date" "desc" }}
+      <li class="post-row">
+        <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <div class="post-info">
+          <a class="post-title" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+          {{ with .Params.concepts }}<span class="post-concepts">{{ delimit . ", " }}</span>{{ end }}
+          {{ with .Description }}<p class="post-summary">{{ . }}</p>{{ end }}
+        </div>
+      </li>
+    {{ end }}
+  </ol>
+{{ end }}

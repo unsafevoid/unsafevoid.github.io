@@ -1,0 +1,35 @@
+{{ define "main" }}
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+  <section class="content-section" id="latest">
+    <div class="section-heading">
+      <h2>Latest writing</h2>
+      {{ with $posts }}<a href="{{ "posts/" | relURL }}">All posts <span aria-hidden="true">→</span></a>{{ end }}
+    </div>
+    {{ if $posts }}
+      <ol class="post-list">
+        {{ range first 8 (sort $posts "Date" "desc") }}
+          <li class="post-row">
+            <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            <div class="post-info">
+              <a class="post-title" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+              {{ with .Params.concepts }}<span class="post-concepts">{{ delimit . ", " }}</span>{{ end }}
+            </div>
+          </li>
+        {{ end }}
+      </ol>
+    {{ else }}
+      <p class="empty-state">No posts yet. The next good question is still out there.</p>
+    {{ end }}
+  </section>
+
+  {{ with site.Taxonomies.concepts }}
+    <section class="content-section">
+      <h2>Concepts</h2>
+      <ul class="concept-list">
+        {{ range .Alphabetical }}
+          <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a><span>{{ .Count }} {{ if eq .Count 1 }}essay{{ else }}essays{{ end }}</span></li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+{{ end }}

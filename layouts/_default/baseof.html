@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode | default "en-us" }}">
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  <body>
+    <div class="page" id="page">
+      {{ partial "grid.html" (dict "id" "top" "class" "top") }}
+      {{ partial "nav.html" . }}
+      <header class="site-header">
+        <p class="eyebrow"><a href="{{ site.Home.RelPermalink }}">unsafevoid</a><span aria-hidden="true"> / </span>{{ .Title }}</p>
+        <h1>{{ if .IsHome }}unsafevoid{{ else }}{{ .Title }}{{ end }}</h1>
+        {{ if .IsHome }}
+          <p class="lede">{{ .Content }}</p>
+        {{ else if .Description }}
+          <p class="lede">{{ .Description }}</p>
+        {{ end }}
+      </header>
+      <main id="main">
+        {{ block "main" . }}{{ end }}
+      </main>
+      <footer class="site-footer">
+        <p>© {{ now.Year }} unsafevoid <span aria-hidden="true">·</span> Concepts outlive tools.</p>
+        {{ partial "grid.html" (dict "id" "bottom" "class" "bottom") }}
+      </footer>
+    </div>
+    {{ $script := resources.Get "js/grid.js" | minify | fingerprint }}
+    <script src="{{ $script.RelPermalink }}" defer integrity="{{ $script.Data.Integrity }}"></script>
+  </body>
+</html>
