@@ -24,6 +24,8 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: "0.123.7"
