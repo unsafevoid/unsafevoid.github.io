@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>unsafevoid</title>
+<!--
+<meta name="description" content="Essays on the concepts under the stack: what systems must guarantee, not which tool provides it.">
+-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#6b6b6b;--box:#f4f4f2;--line:#e2e2de;--acc:#2f5bd8;--pad:clamp(20px,6vw,96px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f0f;--fg:#ececec;--mut:#9a9a9a;--box:#181818;--line:#2a2a2a;--acc:#82aaff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Iosevka,'Iosevka Term','JetBrains Mono',ui-monospace,monospace;font-size:16px;line-height:1.6}
+.page{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100vh;padding:0 var(--pad);overflow-x:clip}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{background:var(--acc);color:var(--bg);text-decoration:none}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.acc{color:var(--acc)}.mut{color:var(--mut)}
+.grid{display:block;width:calc(100% + 2*var(--pad));margin-left:calc(-1*var(--pad));height:260px;position:relative;z-index:-1;pointer-events:none;flex:none}
+.grid.top{margin-bottom:-150px}.grid.bot{margin-top:-150px}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;font-size:14px}
+nav div{display:flex;gap:20px}
+header{padding:72px 0 56px;max-width:860px}
+h1{margin:0;font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:-1px}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;margin:28px 0 36px}
+.lede{margin:0;font-size:20px;line-height:1.6}
+h2{font-size:16px;margin:0 0 16px}
+pre{margin:0 0 56px;padding:20px 24px;background:var(--box);border:1px solid var(--line);overflow-x:auto;font:inherit;font-size:15px;line-height:1.7}
+footer{margin-top:auto;padding-top:24px;font-size:14px}
+footer p{margin:0}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+<svg class="grid top" aria-hidden="true" viewBox="0 0 1280 260" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset=".12" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+<mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="260"><rect width="1280" height="260" fill="url(#fd)"/></mask>
+</defs>
+<g mask="url(#fade)"><path id="gt" fill="none" stroke="var(--mut)" stroke-opacity=".5" stroke-width="1" vector-effect="non-scaling-stroke"/></g>
+<circle id="mt" r="7" fill="var(--fg)" opacity="0"/>
+</svg>
+<!--
+<nav>
+<b>unsafevoid</b>
+<div><a href="#essays">essays</a><a href="#concepts">concepts</a><a href="#about">about</a></div>
+</nav>
+-->
+<header id="about">
+<h1>unsafevoid</h1>
+<!--
+<p class="links"><a href="#essays">Essays</a><a href="#concepts">Concepts</a></p>
+-->
+<!--
+<p class="lede"><b>unsafevoid</b> is a <i>minimal</i>, <i>ad-free</i>, <i>concept-first</i> blog, written for <i>engineers</i> and <i>the curious</i>, about <i>what systems must guarantee</i> rather than <i>which tool provides it</i>.</p>
+-->
+</header>
+<!--
+<main>
+<h2 id="essays">Latest</h2>
+<pre>2026-11-20  <a href="#">The case against “serverless” as a category</a>        <span class="acc">compute</span>
+2026-11-13  <a href="#">Every system is a distributed system, eventually</a>   <span class="acc">failure</span>
+2026-11-06  <a href="#">A config file is an API nobody versioned</a>           <span class="acc">state</span>
+2026-10-30  <a href="#">What should one compute platform guarantee?</a>        <span class="acc">compute</span>
+2026-10-23  <a href="#">Who owns the truth?</a>                                <span class="acc">state</span></pre>
+<h2 id="concepts">Concepts</h2>
+<pre><a href="#">compute</a>    what is a unit of work?
+<a href="#">state</a>      who owns the truth?
+<a href="#">identity</a>   who is allowed to ask?
+<a href="#">failure</a>    what breaks, and who finds out?
+<a href="#">time</a>       what does “now” mean here?
+<a href="#">trust</a>      what do we assume, and why?</pre>
+</main>
+-->
+<footer>
+<!--
+<p class="mut">Copyright © 2026 unsafevoid. Concepts outlive tools.</p>
+-->
+<svg class="grid bot" aria-hidden="true" viewBox="0 0 1280 260" preserveAspectRatio="xMidYMid slice">
+<g transform="matrix(1 0 0 -1 0 260)"><g mask="url(#fade)"><path id="gb" fill="none" stroke="var(--mut)" stroke-opacity=".5" stroke-width="1" vector-effect="non-scaling-stroke"/></g><circle id="mb" r="7" fill="var(--fg)" opacity="0"/></g>
+</svg>
+</footer>
+</div>
+<script>
+(function () {
+  var H = 260, page = document.getElementById('page');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rest = function (x) { return { x: x, y: 380, a: 0 }; };
+  var T = { t: rest(640), b: rest(640) }, C = { t: rest(640), b: rest(640) };
+  var el = { t: { p: document.getElementById('gt'), m: document.getElementById('mt') },
+             b: { p: document.getElementById('gb'), m: document.getElementById('mb') } };
+  function grid(c) {
+    var sg = 310 - 150 * c.a, st = 0.78 + 0.08 * c.a, d = '', x, y;
+    function pt(px, py) {
+      var vx = px - c.x, vy = py - c.y, r = Math.sqrt(vx * vx + vy * vy);
+      var f = 1 - st * Math.exp(-Math.pow(r / sg, 2));
+      return Math.round(c.x + vx * f) + ' ' + Math.round(c.y + vy * f);
+    }
+    for (x = -300; x <= 1580; x += 48) for (y = -200; y <= 460; y += 26) d += (y === -200 ? 'M' : 'L') + pt(x, y);
+    for (y = -200; y <= 460; y += 26) for (x = -300; x <= 1580; x += 36) d += (x === -300 ? 'M' : 'L') + pt(x, y);
+    return d;
+  }
+  function draw(b) {
+    var c = C[b];
+    el[b].p.setAttribute('d', grid(c));
+    el[b].m.setAttribute('cx', Math.round(c.x));
+    el[b].m.setAttribute('cy', Math.round(c.y));
+    el[b].m.setAttribute('opacity', c.a.toFixed(2));
+  }
+  function tick() {
+    var k = reduce ? 1 : 0.1;
+    ['t', 'b'].forEach(function (b) {
+      var moved = false;
+      ['x', 'y', 'a'].forEach(function (q) {
+        var diff = T[b][q] - C[b][q];
+        if (Math.abs(diff) > (q === 'a' ? 0.01 : 0.2)) { C[b][q] += diff * k; moved = true; }
+      });
+      if (moved) draw(b);
+    });
+    requestAnimationFrame(tick);
+  }
+  var last = null;
+  function aim() {
+    if (!last) return;
+    var r = page.getBoundingClientRect(), W = r.width, s = Math.max(W / 1280, 1);
+    var lx = last.x - r.left, ly = last.y - r.top;
+    var vx = Math.min(1280, Math.max(0, 640 + (lx - W / 2) / s));
+    T.t = rest(vx); T.b = rest(vx);
+    if (ly >= 0 && ly <= H) T.t = { x: vx, y: 130 + (ly - 130) / s, a: 1 };
+    else if (ly <= r.height && ly >= r.height - H) T.b = { x: vx, y: H - (130 + (ly - (r.height - H) - 130) / s), a: 1 };
+  }
+  document.addEventListener('pointermove', function (e) { last = { x: e.clientX, y: e.clientY }; aim(); });
+  window.addEventListener('scroll', aim, { passive: true });
+  document.documentElement.addEventListener('mouseleave', function () { last = null; T.t = rest(640); T.b = rest(640); });
+  draw('t'); draw('b');
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
